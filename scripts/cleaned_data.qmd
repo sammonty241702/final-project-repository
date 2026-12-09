@@ -1,209 +1,163 @@
+---
+title: "Clean 2025 Fantasy Football Data"
+Author: "Sam Montgomery"
+Date: "12-09-2026"
+---
+
+## Load the packages and imported data
+
+```{r}
 library(dplyr)
 library(stringr)
 
-# Attach Sleeper player details by ID and exclude team defenses.
+# Read player IDs as text so they stay consistent across joins.
+research_2025 <- read.csv(
+  'data/imported_data/research_2025.csv',
+  colClasses = c(player_id = 'character')
+)
+
+players_df <- read.csv(
+  'data/imported_data/sleeper_player_metadata.csv',
+  colClasses = c(player_id = 'character', gsis_id = 'character')
+)
+
+weekly_stats <- read.csv(
+  'data/imported_data/nflverse_weekly_stats.csv',
+  colClasses = c(player_id = 'character')
+)
+
+# Preserve the original ADP headers so unnamed columns can be removed later.
+adp_df <- read.csv('data/imported_data/adp_2025.csv', check.names = FALSE)
+adp_df <- adp_df[, !names(adp_df) %in% c('', NA)]
+```
+
+## Clean Sleeper ownership data
+
+```{r}
+# Attach player details, remove Roman numeral suffixes for the stats join,  and copy the ownership and   
+# starting percentages into owned and started..
 ownership_2025 <- research_2025 |>
-  left_join(players_df, by = "player_id") |>
-  filter(position != "DEF") |>
-  mutate(
-    # Keep the original name and remove Roman numeral suffixes for matching.
-    player_name = paste(first_name, last_name),
-    player_name_original = player_name,
-    player_name_clean = stringr::str_remove(
-      player_name, " (I|II|III|IV|V)$"
-    )
+  left_join(
+    players_df,
+    by = join_by(player_id)
   ) |>
+  filter(position != 'DEF') |>
+  mutate(
+    player_name_clean = str_remove(
+      paste(first_name, last_name),
+      ' (I|II|III|IV|V)$'),
+      owned_percentage = owned,
+      started_percentage = started
+    ) |>
   arrange(player_id, week) |>
   group_by(player_id) |>
   mutate(
-    # Calculate changes only when the previous record is one week earlier.
-    ownership_change = if_else(
-      week - lag(week) == 1, owned - lag(owned), NA_real_
+    # Use the previous ownership value only if it is from exactly one week ago.
+    previous_week_ownership_percentage = if_else(
+      week - lag(week) == 1,
+      lag(owned_percentage),
+      NA_real_
     ),
-    starting_change = if_else(
-      week - lag(week) == 1, started - lag(started), NA_real_
+    ownership_change_percentage = owned_percentage - previous_week_ownership_percentage,
+    starting_change_percentage = if_else(
+      week - lag(week) == 1,
+      started_percentage - lag(started_percentage),
+      NA_real_
     )
   ) |>
-  ungroup()
+  ungroup() |>
+  select(
+    player_id, player_name_clean, week, owned_percentage, started_percentage,
+    previous_week_ownership_percentage, ownership_change_percentage, starting_change_percentage
+  )
+```
 
-# Select scoring and performance columns from the weekly stats.
+## Clean preseason ADP
+
+```{r}
+# Remove columns with blank or missing headers before using dplyr.
+adp_df <- adp_df[, !names(adp_df) %in% c('', NA)]
+
+# Keep the player name and average draft position (ADP).
+adp_clean <- adp_df |>
+  select(player_name = Name, adp = Overall)
+```
+
+## Combine weekly stats, ownership, and ADP
+
+```{r}
+# Keep regular-season stats for quarterbacks, running backs, receivers, and tight ends.
 weekly_stats_clean <- weekly_stats |>
-  select(
-    player_id,
-    week,
-    fantasy_points,
-    fantasy_points_ppr,
-    passing_yards,
-    passing_tds,
-    rushing_yards,
-    rushing_tds,
-    receptions,
-    receiving_yards,
-    receiving_tds
-  )
-
-# Keep regular-season QB, RB, WR, and TE records and join Sleeper data by name and week.
-weekly_stats_combined <- weekly_stats |>
   filter(
-    season_type == "REG",
-    position %in% c("QB", "RB", "WR", "TE")
+    season_type == 'REG',
+    position %in% c('QB', 'RB', 'WR', 'TE')
   ) |>
-  select(
-    player_id,
-    player_display_name,
-    position,
-    week,
-    team,
-    passing_yards,
-    rushing_yards,
-    receiving_yards,
-    receptions,
-    passing_tds,
-    rushing_tds,
-    receiving_tds,
-    fantasy_points_ppr
-  ) |>
+  select(player_id, player_display_name, position, week, team, fantasy_points_ppr)
+
+# Match Sleeper ownership by player name and week. Keep the nflverse player ID.
+ownership_and_stats <- weekly_stats_clean |>
   left_join(
-    ownership_2025,
-    by = c(
-      "player_display_name" = "player_name_clean",
-      "week"
-    )
-  )
-
-# Keep the nflverse ID, position, and team and drop extra Sleeper metadata.
-weekly_stats_combined <- weekly_stats_combined |>
-  rename(
-    player_id = player_id.x,
-    position = position.x,
-    team = team.x
-  ) |>
-  select(
-    -player_id.y, -position.y, -first_name, -last_name,
-    -gsis_id, -team.y, -player_name, -player_name_original
-  )
-
-# List any player IDs that appear more than once in the same week.
-weekly_stats_combined |>
-  count(player_id, week) |>
-  filter(n > 1)
-
-# Count rows with reported ownership and a calculated ownership change.
-weekly_stats_combined |>
-  summarise(
-    rows = n(),
-    rows_with_ownership = sum(!is.na(owned)),
-    rows_with_weekly_change = sum(!is.na(ownership_change))
-  )
-
-# Recreate the Sleeper name fields in the ownership table.
-ownership_2025 <- ownership_2025 |>
-  mutate(
-    player_name_original = player_name,
-    player_name_clean = str_replace_all(
-      player_name, ' (I|II|III|IV|V)$', ''
-    )
-  )
-
-# Add preseason average draft position (ADP) using exact player names.
-# The drafted flag shows whether an ADP value was found for the player.
-ownership_and_stats <- weekly_stats_combined |>
+    ownership_2025 |> select(-player_id),
+    by = join_by(player_display_name == player_name_clean, week)) |>
+  # Match preseason ADP by exact player name and keep players without a match.
   left_join(
-    adp_df |>
-      select(Name, Overall),
-    by = join_by(player_display_name == Name),
-    relationship = 'many-to-one'
-  ) |>
-  rename(adp = Overall) |>
-  mutate(drafted = !is.na(adp))
+    adp_clean,
+    by = join_by(player_display_name == player_name),
+    na_matches = 'never'
+  )
 
-# Review players whose weekly records have no ADP value.
-ownership_and_stats |>
-  filter(drafted == FALSE) |>
-  distinct(player_display_name) |>
-  arrange(player_display_name) |>
-  View()
+```
 
-# Add each player's PPR points from exactly one week later.
-# Leave the value missing if the following week has no record.
-ownership_and_stats <- ownership_and_stats |>
+## Add next-week PPR points
+
+```{r}
+ownership_and_fantasy_performance_final <- ownership_and_stats |>
   arrange(player_id, week) |>
   group_by(player_id) |>
   mutate(
+    # Use the next score only if it comes from exactly one week later.
     next_week_points = if_else(
       lead(week) == week + 1,
       lead(fantasy_points_ppr),
       NA_real_
     )
   ) |>
-  ungroup()
-
-# Count unique names in the source ADP table.
-adp_df |>
-  summarise(total_players = n_distinct(Name))
-
-# Review source ADP names that have no exact match in the weekly data.
-adp_df |>
-  anti_join(
-    ownership_and_stats,
-    by = join_by(Name == player_display_name)
-  ) |>
-  View()
-
-# Drop the unnamed column and keep the ADP fields needed for review.
-adp_df <- adp_df[, names(adp_df) != '']
-
-adp_clean <- adp_df |>
+  ungroup() |>
   select(
-    player_name = Name,
-    position = Pos,
-    adp = Overall,
-    times_drafted = TimesDrafted
-  )
-
-glimpse(adp_clean)
-
-# Review unmatched ADP players in draft order.
-unmatched_adp <- adp_clean |>
-  anti_join(
-    ownership_and_stats,
-    by = join_by(player_name == player_display_name)
+    player_id, player_display_name, position, week, team,
+    fantasy_points_ppr, previous_week_ownership_percentage, owned_percentage, started_percentage,
+    ownership_change_percentage, starting_change_percentage, adp, next_week_points
   ) |>
-  arrange(adp)
+  arrange(desc(ownership_change_percentage))
+```
 
-View(unmatched_adp)
+## Check coverage
 
-# Build lowercase name keys without suffixes for matching diagnostics.
-adp_clean <- adp_clean |>
-  mutate(
-    name_key = str_remove(player_name, ' (Jr\\.?|Sr\\.?|II|III|IV)$'),
-    name_key = str_to_lower(name_key)
+```{r}
+# Count how many player-weeks have data for each part of the comparison.
+ownership_and_fantasy_performance_final |>
+  summarise(
+    player_weeks = n(),
+    players = n_distinct(player_id),
+    rows_with_ownership = sum(!is.na(owned_percentage)),
+    rows_with_ownership_change_percentage = sum(!is.na(ownership_change_percentage)),
+    rows_with_adp = sum(!is.na(adp)),
+    rows_with_next_week_points = sum(!is.na(next_week_points))
   )
+```
 
-ownership_and_stats <- ownership_and_stats |>
-  mutate(
-    name_key = str_remove(player_display_name, ' (Jr\\.?|Sr\\.?|II|III|IV)$'),
-    name_key = str_to_lower(name_key)
-  )
+## Export the cleaned and final CSVs
 
-# Check whether multiple ADP rows share the same cleaned name key.
-adp_clean |>
-  count(name_key) |>
-  filter(n > 1)
+```{r}
+# Save the cleaned tables used to build the final dataset.
+write.csv(ownership_2025, 'data/cleaned_data/sleeper_ownership_clean.csv')
 
-# Build the analysis table and put the largest ownership gains first.
-ownership_and_fantasy_performance <- ownership_and_stats |>
-  select(
-    player_display_name,
-    position,
-    week,
-    team,
-    fantasy_points_ppr,
-    owned,
-    started,
-    ownership_change,
-    starting_change,
-    adp,
-    next_week_points
-  ) |>
-  arrange(desc(ownership_change))
+write.csv(adp_clean, 'data/cleaned_data/adp_clean.csv')
+write.csv(weekly_stats_clean, 'data/cleaned_data/nflverse_weekly_stats_clean.csv')
+
+# Save the final player-week dataset.
+write.csv(
+  ownership_and_fantasy_performance_final,
+  'outputs/ownership_and_fantasy_performance.csv'
+)
+```
