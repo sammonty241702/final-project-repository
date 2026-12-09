@@ -1,0 +1,250 @@
+"","player_name","adp"
+"1","Ja'Marr Chase",1.5
+"2","Bijan Robinson",2.1
+"3","Saquon Barkley",2.5
+"4","Justin Jefferson",4.4
+"5","CeeDee Lamb",4.9
+"6","Jahmyr Gibbs",5.1
+"7","Malik Nabers",7.5
+"8","Christian McCaffrey",8
+"9","Puka Nacua",9.7
+"10","Nico Collins",10
+"11","Amon-Ra St. Brown",10.7
+"12","Derrick Henry",11.1
+"13","Ashton Jeanty",11.7
+"14","De'Von Achane",14.1
+"15","Brian Thomas Jr.",14.7
+"16","Drake London",15.4
+"17","Josh Jacobs",16.6
+"18","A.J. Brown",17.9
+"19","Jonathan Taylor",18.5
+"20","Bucky Irving",19.5
+"21","Chase Brown",20.1
+"22","Tee Higgins",21.7
+"23","Lamar Jackson",22.9
+"24","Kyren Williams",23.1
+"25","Ladd McConkey",23.4
+"26","Josh Allen",24.7
+"27","Tyreek Hill",26.4
+"28","Brock Bowers",27.1
+"29","Davante Adams",29
+"30","Alvin Kamara",29.7
+"31","Mike Evans",30
+"32","Joe Burrow",30.3
+"33","Jayden Daniels",31.4
+"34","Trey McBride",32.6
+"35","Jaxon Smith-Njigba",33
+"36","James Cook III",33.7
+"37","DK Metcalf",37.6
+"38","Terry McLaurin",38.3
+"39","Jalen Hurts",38.5
+"40","Omarion Hampton",38.6
+"41","Marvin Harrison Jr.",39
+"42","Garrett Wilson",39.5
+"43","Chuba Hubbard",40.2
+"44","James Conner",42.3
+"45","DJ Moore",43.5
+"46","George Kittle",43.9
+"47","Kenneth Walker",44
+"48","Courtland Sutton",47.3
+"49","Breece Hall",47.5
+"50","DeVonta Smith",48.3
+"51","TreVeyon Henderson",50.3
+"52","Xavier Worthy",50.9
+"53","Patrick Mahomes",52.3
+"54","Tetairoa McMillan",52.3
+"55","Baker Mayfield",53.3
+"56","Tony Pollard",56.8
+"57","D'Andre Swift",56.8
+"58","Zay Flowers",56.8
+"59","Calvin Ridley",57.1
+"60","Jerry Jeudy",58.8
+"61","George Pickens",59.6
+"62","David Montgomery",60.3
+"63","RJ Harvey",61.9
+"64","Sam LaPorta",63
+"65","Aaron Jones Sr.",63.2
+"66","Jameson Williams",63.4
+"67","Travis Kelce",65
+"68","Jaylen Waddle",65.2
+"69","Isiah Pacheco",66.8
+"70","Bo Nix",66.9
+"71","Deebo Samuel Sr.",70.4
+"72","Travis Hunter",70.8
+"73","Jakobi Meyers",70.9
+"74","Chris Olave",72
+"75","T.J. Hockenson",73.1
+"76","Tyrone Tracy Jr.",74.8
+"77","Ricky Pearsall",76.1
+"78","Jaylen Warren",76.3
+"79","David Njoku",76.6
+"80","Stefon Diggs",77.3
+"81","Brock Purdy",77.5
+"82","Matthew Golden",78.2
+"83","Kaleb Johnson",79.2
+"84","Rome Odunze",80.3
+"85","Rashee Rice",82.5
+"86","Jauan Jennings",83.5
+"87","Emeka Egbuka",84.2
+"88","Austin Ekeler",84.3
+"89","Dak Prescott",84.7
+"90","Khalil Shakir",85.1
+"91","Kyler Murray",86
+"92","Mark Andrews",87.2
+"93","Michael Pittman Jr.",87.2
+"94","Cooper Kupp",92
+"95","Dallas Defense",92.5
+"96","Josh Downs",93.4
+"97","Evan Engram",93.5
+"98","J.K. Dobbins",94
+"99","Jared Goff",97.8
+"100","NY Giants Defense",98.7
+"101","Jordan Addison",98.8
+"102","Zach Charbonnet",99.4
+"103","Chris Godwin Jr.",99.8
+"104","Keon Coleman",101.2
+"105","Travis Etienne Jr.",101.2
+"106","Caleb Williams",102.3
+"107","Jayden Reed",103.6
+"108","Jordan Mason",104.9
+"109","Darnell Mooney",105.9
+"110","Rashid Shaheed",106
+"111","Denver Defense",106.1
+"112","Tyler Warren",106.2
+"113","J.J. McCarthy",107.1
+"114","Jacory Croskey-Merritt",107.5
+"115","Justin Herbert",110.1
+"116","Justin Fields",110.4
+"117","Drake Maye",110.4
+"118","Joe Mixon",113.3
+"119","Tucker Kraft",113.9
+"120","Pittsburgh Defense",114.6
+"121","Javonte Williams",116.3
+"122","Keenan Allen",116.5
+"123","Philadelphia Defense",116.6
+"124","Baltimore Defense",118
+"125","Jake Ferguson",118.4
+"126","Rhamondre Stevenson",119.7
+"127","Christian Kirk",121
+"128","Trevor Lawrence",121.1
+"129","Cedric Tillman",121.1
+"130","Jordan Love",122.3
+"131","Quinshon Judkins",125.4
+"132","Marvin Mims Jr.",125.9
+"133","Wan'Dale Robinson",127.2
+"134","Hollywood Brown",127.9
+"135","Buffalo Defense",128.3
+"136","Cam Skattebo",129.2
+"137","C.J. Stroud",129.4
+"138","Jayden Higgins",129.8
+"139","Brandon Aubrey",130.1
+"140","Jerome Ford",130.8
+"141","Dallas Goedert",131.1
+"142","Adam Thielen",131.3
+"143","Romeo Doubs",132.5
+"144","Rashod Bateman",133.2
+"145","Tank Bigsby",134.3
+"146","Nick Chubb",136.1
+"147","Houston Defense",137.1
+"148","Dalton Kincaid",137.5
+"149","Rachaad White",138.4
+"150","Tua Tagovailoa",138.5
+"151","Tyjae Spears",139
+"152","Matt Gay",140.5
+"153","Joshua Palmer",140.6
+"154","Xavier Legette",140.7
+"155","Colston Loveland",141.2
+"156","Tyler Bass",141.9
+"157","Trey Benson",142.2
+"158","Kyle Pitts Sr.",142.3
+"159","DeMario Douglas",142.7
+"160","Jaydon Blue",144
+"161","Jake Bates",145
+"162","Harrison Butker",145.3
+"163","Green Bay Defense",145.6
+"164","Minnesota Defense",146
+"165","Brandon Aiyuk",146.1
+"166","Detroit Defense",146.1
+"167","Dylan Sampson",146.4
+"168","Chase McLaughlin",146.9
+"169","Cameron Dicker",147.8
+"170","Chris Rodriguez Jr.",148
+"171","Braelon Allen",148
+"172","Jake Elliott",149
+"173","Brian Robinson Jr.",149
+"174","NY Jets Defense",149.2
+"175","Geno Smith",149.6
+"176","Matthew Stafford",149.7
+"177","Zach Ertz",149.8
+"178","Dont'e Thornton Jr.",150.1
+"179","Isaiah Likely",150.2
+"180","Hunter Henry",150.2
+"181","Luther Burden III",150.7
+"182","Will Shipley",151.2
+"183","Mason Taylor",151.9
+"184","Jalen Coker",152
+"185","Michael Wilson",152.3
+"186","LA Rams Defense",152.3
+"187","Bhayshul Tuten",152.7
+"188","Ollie Gordon II",152.9
+"189","Jonnu Smith",152.9
+"190","Michael Penix Jr.",153.2
+"191","Bryce Young",153.3
+"192","Tory Horton",153.6
+"193","Najee Harris",153.9
+"194","Tyler Allgeier",154.5
+"195","Evan McPherson",154.6
+"196","Chig Okonkwo",154.7
+"197","Tampa Bay Defense",154.9
+"198","Chicago Defense",155.1
+"199","Tre' Harris",155.4
+"200","Ray Davis",155.9
+"201","Cleveland Defense",155.9
+"202","Isaac TeSlaa",156.7
+"203","Kyle Monangai",156.8
+"204","San Francisco Defense",156.9
+"205","Arizona Defense",157.1
+"206","Woody Marks",157.3
+"207","Troy Franklin",157.7
+"208","Cam Little",157.9
+"209","New England Defense",158.4
+"210","Amari Cooper",159.4
+"211","Washington Defense",159.5
+"212","Cam Ward",159.8
+"213","Tyler Loop",159.8
+"214","Brenton Strange",161.3
+"215","Chris Boswell",161.6
+"216","LA Chargers Defense",162.3
+"217","Quentin Johnston",162.8
+"218","Ka'imi Fairbairn",163
+"219","Tyler Lockett",163.5
+"220","Aaron Rodgers",163.6
+"221","Kansas City Defense",163.6
+"222","Seattle Defense",164.2
+"223","Brandon McManus",164.3
+"224","Jaxson Dart",165.1
+"225","Kyle Williams",165.5
+"226","Darius Slayton",165.9
+"227","Younghoe Koo",166.1
+"228","Andrei Iosivas",166.3
+"229","Joshua Karty",166.5
+"230","DeAndre Hopkins",166.5
+"231","Sam Darnold",166.7
+"232","Mike Gesicki",166.7
+"233","Wil Lutz",166.9
+"234","Pat Bryant",167.2
+"235","Justice Hill",167.3
+"236","Calvin Austin III",167.7
+"237","Ray-Ray McCloud III",167.8
+"238","Darren Waller",168.4
+"239","Cade Otton",168.4
+"240","Will Reichard",168.5
+"241","Jack Bech",170
+"242","Jake Moody",170.3
+"243","Rico Dowdle",171.1
+"244","Daniel Carlson",171.1
+"245","Jaylen Wright",171.8
+"246","Alec Pierce",173.1
+"247","Kareem Hunt",173.8
+"248","Keaton Mitchell",174.3
+"249","Elic Ayomanor",177
