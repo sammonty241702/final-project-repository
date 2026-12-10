@@ -1,7 +1,12 @@
-# DSC 210 Final Project
-# Script 1: Sleeper API
-# Purpose: Retrieve NFL player information
+---
+title: "Import 2025 Fantasy Football Data"
+Author: "Sam Montgomery"
+Date: "12-09-2026"
+---
 
+## Load packages
+
+```{r}
 library(httr2)
 library(jsonlite)
 library(dplyr)
@@ -9,85 +14,100 @@ library(purrr)
 library(stringr)
 library(nflreadr)
 library(rvest)
+```
 
+## Import weekly Sleeper data
+
+```{r}
+# Collect Sleeper ownership and starting data for each regular-season week.
 research_weeks <- list()
 
 for (week in 1:18) {
-  
   research_url <- paste0(
-    "https://api.sleeper.com/players/nfl/research/regular/2025/",
+    'https://api.sleeper.com/players/nfl/research/regular/2025/',
     week
   )
-  
+
   research_response <- request(research_url) |>
     req_perform()
-  
+
   research_data <- research_response |>
     resp_body_json()
-  
+
+  # Make one row per player for this week. Keep missing values as NA.
   week_df <- tibble(
     player_id = names(research_data),
     week = week,
-    owned = map_dbl(research_data, pluck, "owned", .default = NA_real_),
-    started = map_dbl(research_data, pluck, "started", .default = NA_real_)
+    owned = map_dbl(research_data, pluck, 'owned', .default = NA_real_),
+    started = map_dbl(research_data, pluck, 'started', .default = NA_real_)
   )
-  
+
   research_weeks[[week]] <- week_df
 }
 
-# Combine all 18 weeks
+# Combine all 18 weeks 
 research_2025 <- bind_rows(research_weeks)
+```
 
-#Saving to imported_data folder
-saveRDS(
-  research_2025,
-  'final-project-repository/data/imported_data/research_2025.rds'
-)
+## Import Sleeper player metadata
 
-# Get player information
-url <- "https://api.sleeper.app/v1/players/nfl"
+```{r}
+# Request player details from Sleeper.
+metadata_url <- 'https://api.sleeper.app/v1/players/nfl'
 
-response <- request(url) |>
+response <- request(metadata_url) |>
   req_perform()
 
 player_data <- response |>
   resp_body_json()
 
-# Organize player information
+# Build a lookup table to attach names, positions, and IDs to weekly records.
 players_df <- tibble(
   player_id = names(player_data),
-  gsis_id = map_chr(player_data, pluck, "gsis_id", .default = NA_character_),
-  first_name = map_chr(player_data, pluck, "first_name", .default = NA_character_),
-  last_name = map_chr(player_data, pluck, "last_name", .default = NA_character_),
-  position = map_chr(player_data, pluck, "position", .default = NA_character_),
-  team = map_chr(player_data, pluck, "team", .default = NA_character_)
+  gsis_id = map_chr(player_data, pluck, 'gsis_id', .default = NA_character_),
+  first_name = map_chr(player_data, pluck, 'first_name', .default = NA_character_),
+  last_name = map_chr(player_data, pluck, 'last_name', .default = NA_character_),
+  position = map_chr(player_data, pluck, 'position', .default = NA_character_),
+  team = map_chr(player_data, pluck, 'team', .default = NA_character_)
 )
+```
 
-#Import NFL weekly player stats
+## Import weekly nflverse stats
+
+```{r}
+# Import and save 2025 weekly player stats from nflverse.
 weekly_stats <- load_player_stats(
   seasons = 2025,
-  summary_level = "week"
+  summary_level = 'week'
 )
+```
 
-#Saving to imported_data folder
-saveRDS(weekly_stats,
-        "final-project-repository/data/imported_data/nflverse_weekly_stats.rds")
-        
+## Scrape preseason average draft position
+
+```{r}
+# Open the 2025 average draft position (ADP) page for 12-team PPR leagues.
 adp_page <- read_html(
   'https://fantasyfootballcalculator.com/adp/ppr/12-team/all/2025'
 )
 
-# Identify tables on the webpage
+# Find the HTML tables and check how many the page contains.
 adp_tables <- adp_page |>
   html_elements('table')
 
 length(adp_tables)
 
-# Extract the ADP table
+# Convert the first table to a tibble and inspect it before cleaning.
 adp_df <- adp_tables[[1]] |>
   html_table()
 
-# Inspect the data
 glimpse(adp_df)
 View(adp_df)
-        
+```
+
+## Save all imported data as CSVs for cleaning
+```{r}
+write.csv(research_2025, 'data/imported_data/research_2025.csv')
+write.csv(players_df, 'data/imported_data/sleeper_player_metadata.csv')
+write.csv(weekly_stats, 'data/imported_data/nflverse_weekly_stats.csv')
+write.csv(adp_df, 'data/imported_data/adp_2025.csv')
+```

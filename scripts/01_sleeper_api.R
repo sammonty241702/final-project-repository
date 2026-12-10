@@ -37,8 +37,10 @@ for (week in 1:18) {
 research_2025 <- bind_rows(research_weeks)
 
 #Saving to imported_data folder
-saveRDS(players,
-    "final-project-repository/data/imported_data/research_2025.rds")
+saveRDS(
+  research_2025,
+  'final-project-repository/data/imported_data/research_2025.rds'
+)
 
 # Get player information
 url <- "https://api.sleeper.app/v1/players/nfl"
