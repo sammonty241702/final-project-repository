@@ -20,11 +20,7 @@ The dataset combines three measures that are collected separately by the origina
 4. [Fantasy Football Calculator](https://fantasyfootballcalculator.com/adp/ppr/12-team/all/2025): 2025 ADP for 12-team PPR drafts. Used HTML table scraping with `rvest`. 
 
 ## How to rebuild the dataset
-This project was developed using R 4.6.1. To rebuild the dataset, install R and Quarto along with the R packages used in `import_data.qmd` and `cleaned_data.qmd`. Open the repository in RStudio, or run the following commands from the repository root.
-
-quarto render scripts/import_data.qmd
-quarto render scripts/cleaned_data.qmd
-
+This project was developed using R 4.6.1. To rebuild the dataset, install R and Quarto along with the R packages used in `import_data.qmd` and `cleaned_data.qmd`. Open the repository in RStudio.
 
 1. import_data.qmd collects the source data and saves it as CSV files in data/imported_data/. This step requires an internet connection.
 2. cleaned_data.qmd reads the saved CSVs, prepares the source tables, joins them, and calculates the week-to-week fields. It saves the cleaned tables in data/cleaned_data/ and the final dataset in outputs/.
